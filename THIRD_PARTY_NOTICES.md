@@ -11,7 +11,7 @@ The WOFF2 files were obtained from Fontsource's npm packages (`@fontsource/chakr
 
 ## Original artwork
 
-The deep-blue geometric brand mark, app icons, line-icon sprite, layout, and interface graphics were created for DeepBlue Ledger for this project. No artwork, logos, character illustrations, or other copyrighted assets from *Arknights* or any other game are included or redistributed. The interface is an original design study inspired by industrial tactical-game UI conventions.
+The deep-blue ledger-document mark, app icons, line-icon sprite, layout, and interface graphics were created for 日常账本 for this project. No artwork, logos, character illustrations, or other copyrighted assets from *Arknights* or any other game are included or redistributed. The interface is an original design study inspired by restrained, spacious tactical-game UI conventions.
 
 ## Runtime
 

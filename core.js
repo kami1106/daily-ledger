@@ -1,10 +1,11 @@
 /*
- * DEEPBLUE LEDGER — core.js
+ * 日常账本 — core.js
  * Pure data model, statistics, validation and backup helpers.
  * No DOM, no network. Imported by app.js and Node's test runner.
  */
 
-export const APP_NAME = 'DeepBlue Ledger';
+export const APP_NAME = '日常账本';
+const LEGACY_APP_NAMES = ['DeepBlue Ledger'];
 export const DATA_VERSION = 1;
 export const STORAGE_KEY = 'deepblue-ledger:v1';
 export const UI_KEY = 'deepblue-ledger:ui:v1';
@@ -593,8 +594,10 @@ export function parseImport(text, now = new Date()) {
     throw new Error('无法解析这个 JSON 文件，请确认它是一份有效的账簿备份。');
   }
   if (!isPlainObject(payload)) throw new Error('备份文件的结构不正确。');
-  if (payload.app && payload.app !== APP_NAME) throw new Error('这不是深蓝账簿的备份文件。');
-  const raw = payload.app === APP_NAME && 'data' in payload ? payload.data : payload;
+  if (payload.app && payload.app !== APP_NAME && !LEGACY_APP_NAMES.includes(payload.app)) {
+    throw new Error('这不是日常账本的备份文件。');
+  }
+  const raw = (payload.app === APP_NAME || LEGACY_APP_NAMES.includes(payload.app)) && 'data' in payload ? payload.data : payload;
   return normalizeState(raw, now);
 }
 

@@ -1,9 +1,9 @@
 {
-  "name": "deepblue-ledger",
-  "version": "1.0.0",
+  "name": "daily-ledger",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "深蓝账簿 — 本地优先的个人记账与预算看板，深蓝工业战术终端界面。",
+  "description": "日常账本 — 本地优先的个人记账与预算工具，简约深蓝界面。",
   "scripts": {
     "serve": "node tools/serve.mjs",
     "test": "node tests/core.test.mjs"

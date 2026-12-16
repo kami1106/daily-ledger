@@ -154,9 +154,11 @@ test('backup export and import round-trip full data and reject wrong files', () 
   const payload = core.buildBackup(demo, NOW);
   const restored = core.parseImport(JSON.stringify(payload), NOW);
   assert.deepEqual(restored, demo);
+  const legacy = core.parseImport(JSON.stringify({ ...payload, app: 'DeepBlue Ledger' }), NOW);
+  assert.deepEqual(legacy, demo);
   assert.equal(core.parseImport(JSON.stringify(demo), NOW).transactions.length, demo.transactions.length);
   assert.throws(() => core.parseImport('{not json', NOW), /JSON/);
-  assert.throws(() => core.parseImport(JSON.stringify({ app: 'Other App', data: demo }), NOW), /不是深蓝账簿/);
+  assert.throws(() => core.parseImport(JSON.stringify({ app: 'Other App', data: demo }), NOW), /不是日常账本/);
   assert.throws(() => core.parseImport(JSON.stringify({ app: core.APP_NAME, data: { version: 99 } }), NOW), /版本/);
 });
 

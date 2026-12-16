@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="deepblue">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#060b16">
-  <meta name="description" content="深蓝账簿 — 一座只属于你的本地财务终端。记账、预算、月度分析，所有数据只保存在当前浏览器。">
-  <title>深蓝账簿 // 本地财务终端</title>
+  <meta name="theme-color" content="#060c15">
+  <meta name="description" content="日常账本 — 一个只保存在你浏览器里的本地记账与预算工具。">
+  <title>日常账本</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
   <link rel="apple-touch-icon" href="./assets/icons/icon-180.png">
@@ -17,38 +17,22 @@
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
 
-  <!-- Original line-icon sprite. All glyphs are drawn for this project. -->
+  <!-- Original line icons drawn for 日常账本. -->
   <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <symbol id="ic-overview" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5"/><rect x="14" y="3.5" width="6.5" height="6.5"/><rect x="3.5" y="14" width="6.5" height="6.5"/><path d="M14 17.5h6.5M17.25 14v6.5"/></symbol>
     <symbol id="ic-ledger" viewBox="0 0 24 24"><path d="M8 5h12M8 12h12M8 19h12M3.5 5h.01M3.5 12h.01M3.5 19h.01"/></symbol>
     <symbol id="ic-budget" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="3.4"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></symbol>
     <symbol id="ic-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6M4.5 11.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></symbol>
     <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
-    <symbol id="ic-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
     <symbol id="ic-left" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
     <symbol id="ic-right" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
-    <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
-    <symbol id="ic-eye-off" viewBox="0 0 24 24"><path d="M4 4l16 16M9.8 5.8c.7-.2 1.5-.3 2.2-.3 6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.3 3.2M6.1 7.6C3.8 9.4 2.5 12 2.5 12s3.5 6.5 9.5 6.5c1.4 0 2.6-.3 3.8-.8M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
     <symbol id="ic-x" viewBox="0 0 24 24"><path d="m5.5 5.5 13 13M18.5 5.5l-13 13"/></symbol>
-    <symbol id="ic-edit" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5l-4-4L4 16v4ZM13.5 6.5l4 4M4 20h16"/></symbol>
-    <symbol id="ic-trash" viewBox="0 0 24 24"><path d="M3.5 6.5h17M9 6.5V4h6v2.5M6.5 6.5l1 13.5h9l1-13.5M10 10.5v6M14 10.5v6"/></symbol>
-    <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
-    <symbol id="ic-down" viewBox="0 0 24 24"><path d="M12 3.5v16M5.5 13l6.5 6.5L18.5 13"/></symbol>
-    <symbol id="ic-up" viewBox="0 0 24 24"><path d="M12 20.5v-16M5.5 11 12 4.5 18.5 11"/></symbol>
     <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+    <symbol id="ic-edit" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5l-4-4L4 16v4ZM13.5 6.5l4 4"/></symbol>
+    <symbol id="ic-trash" viewBox="0 0 24 24"><path d="M3.5 6.5h17M9 6.5V4h6v2.5M6.5 6.5l1 13.5h9l1-13.5M10 10.5v6M14 10.5v6"/></symbol>
     <symbol id="ic-alert" viewBox="0 0 24 24"><path d="M12 3 22 20H2L12 3Z"/><path d="M12 9v5M12 17h.01"/></symbol>
-    <symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10.5V17M12 7.2h.01"/></symbol>
     <symbol id="ic-check" viewBox="0 0 24 24"><path d="m4 12.5 5.2 5.2L20 6.8"/></symbol>
-    <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 6v6c0 4.7-3.4 8.3-8 9.5-4.6-1.2-8-4.8-8-9.5V6l8-3.5Z"/><path d="m8.4 12 2.5 2.5 4.7-5"/></symbol>
-    <symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></symbol>
-    <symbol id="ic-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 8.5l5-5 5 5M4 20h16"/></symbol>
-    <symbol id="ic-reset" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1.5 7M4 4v6h6"/></symbol>
-    <symbol id="ic-file" viewBox="0 0 24 24"><path d="M6 2.5h8l4 4V21.5H6V2.5ZM14 2.5v4h4M9 12h6M9 16h6"/></symbol>
-    <symbol id="ic-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
-    <symbol id="ic-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z"/></symbol>
-    <symbol id="ic-sort" viewBox="0 0 24 24"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/></symbol>
-    <symbol id="ic-coffee" viewBox="0 0 24 24"><path d="M4 8h14v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8ZM18 10h1.5a3 3 0 0 1 0 6H18M8 3v2M12 3v2M16 3v2"/></symbol>
-    <symbol id="ic-spark" viewBox="0 0 24 24"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2Z"/></symbol>
     <symbol id="ic-food" viewBox="0 0 24 24"><path d="M5 3v7a2.5 2.5 0 0 0 5 0V3M7.5 3v18M16.5 3v18M16.5 3c3.2 0 4.5 2.2 4.5 6s-1.3 5-4.5 5"/></symbol>
     <symbol id="ic-transit" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="16" rx="2.5"/><path d="M5 11h14M8.5 15h.01M15.5 15h.01M9 21l1-2.5M15 21l-1-2.5"/></symbol>
     <symbol id="ic-shopping" viewBox="0 0 24 24"><path d="M4.5 8h15l-1.1 12.5H5.6L4.5 8ZM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
@@ -65,156 +49,100 @@
     <symbol id="ic-other_income" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></symbol>
   </svg>
 
-  <div class="app-shell" id="app-shell">
-    <aside class="sidebar" aria-label="终端导航">
-      <a class="brand" href="#/overview" aria-label="深蓝账簿 · 总览">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 48 48"><path class="brand-hex" d="M24 3 43.5 14.2v19.6L24 45 4.5 33.8V14.2L24 3Z"/><path class="brand-bite" d="M13 16h14l8 8-8 8H13l4.5-8L13 16Z"/><path class="brand-glint" d="m28.5 16 8 8-8 8h-5l7-8-7-8h5Z"/></svg>
-        </span>
-        <span class="brand-copy">
-          <span class="brand-cn">深蓝账簿</span>
-          <span class="brand-en">DEEPBLUE LEDGER</span>
-        </span>
-      </a>
-
-      <div class="sidebar-divider"><span>CONTROL DECK</span><span>01—04</span></div>
-
-      <nav class="nav-list" id="primary-nav" aria-label="主要页面"></nav>
-
-      <div class="sidebar-spacer"></div>
-
-      <div class="sidebar-telemetry" aria-hidden="true">
-        <div class="telemetry-head"><span>LOCAL TERMINAL</span><span>ONLINE</span></div>
-        <div class="telemetry-graph">
-          <span style="--h: 28%"></span><span style="--h: 44%"></span><span style="--h: 36%"></span><span style="--h: 62%"></span><span style="--h: 52%"></span><span style="--h: 78%"></span><span style="--h: 66%"></span><span style="--h: 88%"></span><span style="--h: 70%"></span><span style="--h: 94%"></span><span style="--h: 82%"></span><span style="--h: 100%"></span>
-        </div>
-      </div>
-
-      <div class="sidebar-foot">
-        <div class="local-indicator"><span class="status-dot" aria-hidden="true"></span><span><strong>本地模式</strong><small>DATA STAYS ON THIS DEVICE</small></span></div>
-        <span class="build-tag">BUILD 01.00 // OFFLINE READY</span>
-      </div>
-    </aside>
-
-    <div class="workspace">
-      <header class="topbar">
-        <a class="topbar-brand" href="#/overview" aria-label="深蓝账簿 · 返回总览">
-          <span class="brand-mark brand-mark--small" aria-hidden="true"><svg viewBox="0 0 48 48"><path class="brand-hex" d="M24 3 43.5 14.2v19.6L24 45 4.5 33.8V14.2L24 3Z"/><path class="brand-bite" d="M13 16h14l8 8-8 8H13l4.5-8L13 16Z"/><path class="brand-glint" d="m28.5 16 8 8-8 8h-5l7-8-7-8h5Z"/></svg></span>
-          <span class="brand-cn">深蓝账簿</span>
+  <div class="app">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#/overview" aria-label="日常账本 · 总览">
+          <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 5h25l7 7v31H8V5Z"/><path d="M15 17h17M15 23.5h12"/><path class="brand-accent" d="M15 34h8"/><path class="brand-fold" d="M33 5v7h7"/></svg>
+          <span class="brand-name">日常账本</span>
         </a>
-        <div class="topbar-context" aria-hidden="true">
-          <span class="context-slash">//</span>
-          <span id="topbar-code">DECK_01</span>
-          <span class="context-sep">/</span>
-          <span id="topbar-label">OVERVIEW</span>
-        </div>
-        <div class="topbar-actions">
-          <button type="button" class="month-return" id="month-return" data-action="go-current-month">回到本月</button>
-          <div class="month-nav" role="group" aria-label="切换查看月份">
-            <button type="button" class="month-step" data-action="prev-month" aria-label="查看上个月"><svg class="icon" aria-hidden="true"><use href="#ic-left"></use></svg></button>
-            <div class="month-readout" aria-live="polite">
-              <span class="month-main" id="month-main">2026 // 12</span>
-              <span class="month-sub" id="month-sub">DEC · 2026</span>
-            </div>
-            <button type="button" class="month-step" id="next-month" data-action="next-month" aria-label="查看下个月"><svg class="icon" aria-hidden="true"><use href="#ic-right"></use></svg></button>
+        <nav class="main-nav" id="primary-nav" aria-label="主要导航"></nav>
+        <div class="header-actions">
+          <div class="month-switch" role="group" aria-label="切换月份">
+            <button type="button" class="month-step" data-action="prev-month" aria-label="上个月"><svg class="icon" aria-hidden="true"><use href="#ic-left"></use></svg></button>
+            <span class="month-value" id="month-view" aria-live="polite">2026.12</span>
+            <button type="button" class="month-step" data-action="next-month" id="next-month" aria-label="下个月"><svg class="icon" aria-hidden="true"><use href="#ic-right"></use></svg></button>
           </div>
-          <button type="button" class="icon-btn privacy-toggle" id="privacy-toggle" data-action="toggle-privacy" aria-label="隐藏金额" aria-pressed="false">
-            <svg class="icon" aria-hidden="true"><use id="privacy-icon-use" href="#ic-eye"></use></svg>
-          </button>
-          <button type="button" class="btn btn-primary topbar-add" data-action="add-transaction">
+          <button type="button" class="month-now" id="month-return" data-action="go-current-month" hidden>回到本月</button>
+          <button type="button" class="btn btn-primary top-add" data-action="add-transaction" aria-label="记一笔">
             <svg class="icon" aria-hidden="true"><use href="#ic-plus"></use></svg><span>记一笔</span>
           </button>
         </div>
-      </header>
+      </div>
+    </header>
 
-      <main class="page-root" id="main" tabindex="-1">
-        <div class="boot-line"><span class="boot-pulse"></span>正在接入本地终端…</div>
-      </main>
-    </div>
+    <main class="page-root" id="main" tabindex="-1">
+      <div class="boot-line">正在加载…</div>
+    </main>
 
     <nav class="mobile-nav" id="mobile-nav" aria-label="主要页面"></nav>
   </div>
 
-  <!-- Transaction editor -->
+  <!-- Transaction dialog -->
   <dialog class="modal" id="tx-dialog" aria-labelledby="tx-dialog-title">
     <form class="modal-card" id="tx-form" novalidate>
-      <div class="modal-topline" aria-hidden="true"></div>
       <header class="modal-head">
-        <div>
-          <p class="eyebrow" id="tx-dialog-code">NEW RECORD // INPUT</p>
-          <h2 id="tx-dialog-title">记一笔</h2>
-        </div>
-        <button type="button" class="icon-btn modal-close" data-close-dialog="tx-dialog" aria-label="关闭流水表单"><svg class="icon" aria-hidden="true"><use href="#ic-x"></use></svg></button>
+        <h2 id="tx-dialog-title">记一笔</h2>
+        <button type="button" class="icon-btn" data-close-dialog="tx-dialog" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#ic-x"></use></svg></button>
       </header>
-
-      <div class="tx-type-switch" role="group" aria-label="选择收支类型">
-        <button type="button" class="tx-type-btn is-active" data-tx-type="expense" aria-pressed="true"><span class="type-glyph">−</span><span>支出<small>EXPENSE</small></span></button>
-        <button type="button" class="tx-type-btn" data-tx-type="income" aria-pressed="false"><span class="type-glyph">+</span><span>收入<small>INCOME</small></span></button>
+      <div class="segmented" role="group" aria-label="收支类型">
+        <button type="button" class="segment is-active" data-tx-type="expense" aria-pressed="true">支出</button>
+        <button type="button" class="segment" data-tx-type="income" aria-pressed="false">收入</button>
       </div>
       <input type="hidden" id="tx-type" name="type" value="expense">
 
-      <div class="amount-block">
-        <label for="tx-amount">金额 <small>/ AMOUNT</small></label>
+      <div class="amount-field">
+        <label for="tx-amount">金额</label>
         <div class="amount-input-wrap">
-          <span class="amount-currency" aria-hidden="true">¥</span>
+          <span aria-hidden="true">¥</span>
           <input id="tx-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" maxlength="16" aria-describedby="tx-form-error">
-          <span class="amount-tail" aria-hidden="true">CNY</span>
         </div>
       </div>
 
-      <fieldset class="field field-category">
-        <legend>分类 <small>/ CATEGORY</small></legend>
+      <fieldset class="category-field">
+        <legend>分类</legend>
         <div class="category-picker" id="tx-category-picker" role="group" aria-label="选择分类"></div>
         <input type="hidden" id="tx-category" name="category" value="food">
       </fieldset>
 
       <div class="form-grid">
         <div class="field">
-          <label for="tx-date">日期 <small>/ DATE</small></label>
+          <label for="tx-date">日期</label>
           <input type="date" id="tx-date" name="date" min="2000-01-01" max="2199-12-31" required>
         </div>
         <div class="field">
-          <label for="tx-payment">支付方式 <small>/ METHOD</small></label>
+          <label for="tx-payment">支付方式</label>
           <select id="tx-payment" name="payment"></select>
         </div>
         <div class="field field-wide">
-          <label for="tx-note">备注 <small>/ NOTE</small> <span class="optional">可选</span></label>
-          <input type="text" id="tx-note" name="note" maxlength="80" autocomplete="off" placeholder="例如：午餐 · 轻食" aria-describedby="tx-note-count">
-          <span class="note-count" id="tx-note-count" aria-live="polite">0 / 80</span>
+          <label for="tx-note">备注 <span class="optional">选填</span></label>
+          <input type="text" id="tx-note" name="note" maxlength="80" autocomplete="off" placeholder="写点什么…">
         </div>
       </div>
 
-      <p class="form-alert" id="tx-form-error" role="alert" hidden></p>
-
+      <p class="form-error" id="tx-form-error" role="alert" hidden></p>
       <footer class="modal-foot">
-        <span class="modal-foot-note">LOCAL SAVE // 仅写入此浏览器</span>
-        <div class="modal-foot-actions">
-          <button type="button" class="btn btn-ghost" data-close-dialog="tx-dialog">取消</button>
-          <button type="submit" class="btn btn-primary" id="tx-submit"><span id="tx-submit-label">保存流水</span><svg class="icon" aria-hidden="true"><use href="#ic-arrow"></use></svg></button>
-        </div>
+        <button type="button" class="btn btn-soft" data-close-dialog="tx-dialog">取消</button>
+        <button type="submit" class="btn btn-primary" id="tx-submit"><span id="tx-submit-label">保存</span></button>
       </footer>
     </form>
   </dialog>
 
-  <!-- Monthly budget editor -->
+  <!-- Budget dialog -->
   <dialog class="modal" id="budget-dialog" aria-labelledby="budget-dialog-title">
-    <form class="modal-card modal-card--wide" id="budget-form" novalidate>
-      <div class="modal-topline" aria-hidden="true"></div>
+    <form class="modal-card" id="budget-form" novalidate>
       <header class="modal-head">
-        <div>
-          <p class="eyebrow">ALLOCATION // MONTHLY LIMITS</p>
-          <h2 id="budget-dialog-title">配置月度预算</h2>
-        </div>
-        <button type="button" class="icon-btn modal-close" data-close-dialog="budget-dialog" aria-label="关闭预算配置"><svg class="icon" aria-hidden="true"><use href="#ic-x"></use></svg></button>
+        <h2 id="budget-dialog-title">调整预算</h2>
+        <button type="button" class="icon-btn" data-close-dialog="budget-dialog" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#ic-x"></use></svg></button>
       </header>
-      <p class="modal-intro">预算额度按自然月循环使用，并实时计入当月流水。留空或填 <strong>0</strong> 表示该分类暂不设限。</p>
-      <div class="budget-form-grid" id="budget-fields"></div>
-      <p class="form-alert" id="budget-form-error" role="alert" hidden></p>
-      <footer class="modal-foot budget-modal-foot">
-        <div class="budget-live-total"><span>月度总额度 <small>/ TOTAL LIMIT</small></span><strong id="budget-total-preview">¥0.00</strong></div>
-        <div class="modal-foot-actions">
-          <button type="button" class="btn btn-ghost" data-close-dialog="budget-dialog">取消</button>
-          <button type="submit" class="btn btn-primary">保存预算<svg class="icon" aria-hidden="true"><use href="#ic-check"></use></svg></button>
+      <p class="modal-desc">留空或填 0 表示该分类不设预算。</p>
+      <div class="budget-fields" id="budget-fields"></div>
+      <p class="form-error" id="budget-form-error" role="alert" hidden></p>
+      <footer class="modal-foot budget-foot">
+        <div class="budget-total"><span>合计</span><strong id="budget-total-preview">¥0.00</strong></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-soft" data-close-dialog="budget-dialog">取消</button>
+          <button type="submit" class="btn btn-primary">保存</button>
         </div>
       </footer>
     </form>
@@ -223,18 +151,11 @@
   <!-- Confirmation dialog -->
   <dialog class="modal modal--confirm" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message">
     <form class="modal-card" id="confirm-form">
-      <div class="confirm-mark" aria-hidden="true"><svg class="icon"><use href="#ic-alert"></use></svg></div>
-      <div class="confirm-copy">
-        <p class="eyebrow" id="confirm-code">CONFIRM // ACTION</p>
-        <h2 id="confirm-title">请确认</h2>
-        <p id="confirm-message" class="confirm-message"></p>
-      </div>
-      <footer class="modal-foot confirm-foot">
-        <span class="modal-foot-note">ENTER 确认 / ESC 取消</span>
-        <div class="modal-foot-actions">
-          <button type="button" class="btn btn-ghost" id="confirm-cancel">取消</button>
-          <button type="submit" class="btn btn-danger" id="confirm-ok">确认</button>
-        </div>
+      <h2 id="confirm-title">请确认</h2>
+      <p class="confirm-message" id="confirm-message"></p>
+      <footer class="modal-foot">
+        <button type="button" class="btn btn-soft" id="confirm-cancel">取消</button>
+        <button type="submit" class="btn btn-danger" id="confirm-ok">确认</button>
       </footer>
     </form>
   </dialog>
@@ -242,7 +163,7 @@
   <input type="file" id="import-file" accept=".json,application/json" hidden>
   <div class="toast-region" id="toast-region" aria-live="polite" aria-label="操作通知"></div>
 
-  <noscript><div class="noscript">深蓝账簿需要启用 JavaScript 才能在这个浏览器中记录和展示本地流水。</div></noscript>
+  <noscript><div class="noscript">日常账本需要启用 JavaScript 才能记录和展示你的本地流水。</div></noscript>
   <script type="module" src="./app.js"></script>
 </body>
 </html>

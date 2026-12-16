@@ -1,9 +1,10 @@
 /*
- * DEEPBLUE LEDGER — service worker
+ * 日常账本 — service worker
  * Caches only the static app shell. Ledger data lives in localStorage and is
  * never sent to any server.
  */
-const CACHE_NAME = 'deepblue-ledger-shell-v1.0.1';
+const CACHE_PREFIX = 'daily-ledger-shell-';
+const CACHE_NAME = `${CACHE_PREFIX}v2.0.0`;
 const APP_SHELL = [
   './',
   './index.html',
@@ -35,7 +36,9 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key.startsWith('deepblue-ledger-shell-') && key !== CACHE_NAME).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys
+        .filter((key) => (key.startsWith(CACHE_PREFIX) || key.startsWith('deepblue-ledger-shell-')) && key !== CACHE_NAME)
+        .map((key) => caches.delete(key))))
       .then(() => self.clients.claim()),
   );
 });

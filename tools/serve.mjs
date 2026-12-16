@@ -49,5 +49,5 @@ http.createServer(async (request, response) => {
     response.end(error?.code === 'ENOENT' ? 'Not found' : 'Server error');
   }
 }).listen(port, '127.0.0.1', () => {
-  console.log(`DeepBlue Ledger preview: http://127.0.0.1:${port}/`);
+  console.log(`日常账本 preview: http://127.0.0.1:${port}/`);
 });
