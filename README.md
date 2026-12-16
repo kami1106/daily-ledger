@@ -77,7 +77,7 @@ node tests/core.test.mjs
 
 ### Cloudflare Pages / Vercel / Netlify
 
-- **构建命令**：留空（或 `npm run build` 的空实现也不需要）
+- **构建命令**：无需构建，留空即可
 - **输出目录 / Root Directory**：`deepblue-ledger`（或部署时直接把该目录作为上传目录）
 - **Framework preset**：None / Other
 
