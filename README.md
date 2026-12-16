@@ -1,0 +1,3 @@
+# DeepBlue Ledger
+
+Initializing repository...
