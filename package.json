@@ -1,0 +1,15 @@
+{
+  "name": "deepblue-ledger",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "深蓝账簿 — 本地优先的个人记账与预算看板，深蓝工业战术终端界面。",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "test": "node tests/core.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
